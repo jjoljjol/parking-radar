@@ -24,6 +24,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'node scripts/serve.mjs 4173',
+    env: { E2E_FIXTURES: '1' },
     url: 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 30000
