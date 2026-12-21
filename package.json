@@ -1,0 +1,20 @@
+{
+  "name": "parking-radar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AIorSI Radar - 무료·유료 주차장 찾기 정적 웹앱 (공공데이터 기반)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "data:fixture": "node scripts/build_data.mjs --input fixtures/sample_parking.csv --output data/parking_kr.json --sample",
+    "data:json": "node scripts/build_data.mjs --input fixtures/sample_parking.json --output data/parking_kr.json --sample",
+    "data:fetch": "node scripts/collect_data.mjs",
+    "data:fetch:out": "node scripts/collect_data.mjs --out data/parking_kr.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}
