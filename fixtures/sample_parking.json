@@ -1,0 +1,69 @@
+{
+  "note": "개발·테스트용 샘플 fixtures (실제 주차장 정보 아님). data.go.kr 응답의 body.items.item 형태를 흉내 낸다.",
+  "response": {
+    "header": { "resultCode": "00", "resultMsg": "NORMAL SERVICE." },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "prkplceNo": "J0001",
+            "prkplceNm": "샘플 JSON 공영주차장",
+            "prkplceSe": "공공",
+            "prkplceType": "노외",
+            "rdnmadr": "서울특별시 중구 샘플로 100",
+            "lnmadr": "",
+            "prkcmprt": "55",
+            "latitude": "37.5662",
+            "longitude": "126.9778",
+            "weekdayOperOpenHhmm": "09:00",
+            "weekdayOperColseHhmm": "21:00",
+            "satOperOperOpenHhmm": "09:00",
+            "satOperCloseHhmm": "18:00",
+            "holidayOperOpenHhmm": "",
+            "holidayCloseOpenHhmm": "",
+            "parkingchrgeInfo": "무료",
+            "basicTime": "",
+            "basicCharge": "",
+            "addUnitTime": "",
+            "addUnitCharge": "",
+            "dayCmmtkt": "",
+            "monthCmmtkt": "",
+            "spcmnt": "",
+            "phoneNumber": "",
+            "deptNm": "샘플 주차관리과",
+            "referenceDate": "2026-11-30"
+          },
+          {
+            "prkplceNo": "J0002",
+            "prkplceNm": "샘플 JSON 유료주차장",
+            "prkplceSe": "민간",
+            "prkplceType": "부설",
+            "rdnmadr": "서울특별시 중구 샘플로 101",
+            "lnmadr": "",
+            "prkcmprt": "30",
+            "latitude": "37.5658",
+            "longitude": "126.9792",
+            "weekdayOperOpenHhmm": "08:00",
+            "weekdayOperColseHhmm": "22:00",
+            "satOperOperOpenHhmm": "08:00",
+            "satOperCloseHhmm": "22:00",
+            "holidayOperOpenHhmm": "",
+            "holidayCloseOpenHhmm": "",
+            "parkingchrgeInfo": "유료",
+            "basicTime": "30",
+            "basicCharge": "1,500",
+            "addUnitTime": "10",
+            "addUnitCharge": "500",
+            "dayCmmtkt": "12,000",
+            "monthCmmtkt": "",
+            "spcmnt": "장애인 전용구역 1면",
+            "phoneNumber": "",
+            "deptNm": "샘플 주차사업부",
+            "referenceDate": "2026-11-30"
+          }
+        ]
+      },
+      "totalCount": 2
+    }
+  }
+}
