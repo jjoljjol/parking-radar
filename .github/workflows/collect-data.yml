@@ -1,0 +1,46 @@
+name: Collect parking data (weekly + manual)
+
+on:
+  schedule:
+    # 매주 월요일 04:00 KST (일요일 19:00 UTC)
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check DATA_GO_KR_SERVICE_KEY secret
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: |
+          if [ -z "$DATA_GO_KR_SERVICE_KEY" ]; then
+            echo "::error::Repository Secret DATA_GO_KR_SERVICE_KEY is not set. Register the data.go.kr service key first."
+            exit 1
+          fi
+      - name: Fetch all pages and build data/parking_kr.json
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: node scripts/collect_data.mjs --out data/parking_kr.json
+      - name: Commit updated dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/parking_kr.json
+          if git diff --cached --quiet; then
+            echo "No dataset changes."
+          else
+            git commit -m "chore(data): update parking dataset from data.go.kr (15012896)"
+            git push
+          fi
