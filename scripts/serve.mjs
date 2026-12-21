@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.argv[2] || process.env.PORT || 4173);
-// e2e 스모크는 샘플 fixtures 기준으로 고정한다. 실제 수집 데이터는 배포에 그대로 쓴다.
+// e2e 스모크는 샘플 데이터셋 기준으로 고정한다. 실제 수집 데이터는 배포에 그대로 쓴다.
 const useFixtures = process.env.E2E_FIXTURES === '1';
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -23,7 +23,7 @@ const types = {
 const server = createServer(async (req, res) => {
   try {
     const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const mappedPath = useFixtures && urlPath === '/data/parking_kr.json' ? '/fixtures/sample_parking.json' : urlPath;
+    const mappedPath = useFixtures && urlPath === '/data/parking_kr.json' ? '/fixtures/sample_dataset.json' : urlPath;
     let filePath = path.join(root, mappedPath === '/' ? 'index.html' : mappedPath);
     if (!filePath.startsWith(root)) {
       res.writeHead(403); res.end('Forbidden'); return;
