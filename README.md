@@ -7,8 +7,9 @@
 - 무가입 · 광고 SDK 없음 · 서버 DB 없음 · API 키 클라이언트 노출 0건
 - 라이선스: [Apache-2.0](LICENSE)
 
-> **샘플 데이터 안내**
-> 현재 저장소의 `data/parking_kr.json`은 키 발급 전 개발·테스트용 **샘플 fixtures**로 생성한 파일입니다. 실제 주차장 정보가 아니며, 앱 화면에도 “개발용 샘플 데이터”라고 표시됩니다. `DATA_GO_KR_SERVICE_KEY`를 등록하고 수집 워크플로를 한 번 실행하면 실제 공공데이터로 교체됩니다.
+> **실제 공공데이터 안내**
+> 현재 저장소의 `data/parking_kr.json`은 공공데이터포털 「전국주차장정보표준데이터」(데이터 번호 `15012896`)에서 수집한 **실제 데이터**입니다. `meta.isSample`은 `false`이며, 2026-12-21 수집 기준 **19,699곳**(데이터 기준일 `2026-11-20`)이 들어 있고 앱 화면에도 실제 데이터로 표시됩니다. 데이터는 `Collect parking data` 워크플로가 매주 월요일 04:00 KST에 갱신합니다.
+> `fixtures/sample_parking.csv`, `fixtures/sample_parking.json`, `fixtures/sample_dataset.json`은 로컬 개발·테스트 전용 샘플이며 배포 데이터로 사용하지 않습니다.
 
 ## 주요 기능 (MVP)
 
@@ -54,9 +55,10 @@ API 키는 저장소 파일이나 클라이언트 코드에 절대 넣지 않습
 
 ```bash
 npm install                 # 의존성 설치 (lockfile 기준)
-npm run data:fixture        # fixtures/sample_parking.csv → data/parking_kr.json (샘플)
-npm run serve               # http://localhost:4173/ 로컬 정적 서버
+npm run serve               # http://localhost:4173/ 로컬 정적 서버 (현재 실제 data/parking_kr.json 사용)
 ```
+
+> `npm run data:fixture` / `npm run data:json`은 로컬 테스트용 샘플로 `data/parking_kr.json`을 **덮어씁니다**. 실제 데이터를 유지하려면 실행하지 말고, 실행했다면 `git restore data/parking_kr.json`으로 복구하세요. 샘플로 덮어쓴 경우 `meta.isSample`이 `true`가 되어 화면에 “개발용 샘플 데이터” 배너가 표시됩니다.
 
 다른 터미널에서:
 
@@ -70,8 +72,8 @@ npm run test:e2e            # Playwright 모바일 390px 스모크 테스트
 
 | 명령 | 설명 |
 | --- | --- |
-| `npm run data:fixture` | CSV 샘플을 정적 JSON으로 변환 |
-| `npm run data:json` | JSON 샘플(data.go.kr 응답 형태)을 정적 JSON으로 변환 |
+| `npm run data:fixture` | CSV 샘플을 정적 JSON으로 변환 (로컬 테스트 전용, `data/parking_kr.json` 덮어씀) |
+| `npm run data:json` | JSON 샘플(data.go.kr 응답 형태)을 정적 JSON으로 변환 (로컬 테스트 전용, `data/parking_kr.json` 덮어씀) |
 | `npm run data:fetch` | 실제 API에서 전량 수집 (`DATA_GO_KR_SERVICE_KEY` 환경변수 필요) |
 | `node scripts/build_data.mjs --input <csv\|json> --output <json>` | 임의의 CSV/JSON 원본 변환 (샘플 표시를 끄려면 `--sample` 생략) |
 
@@ -85,7 +87,7 @@ DATA_GO_KR_SERVICE_KEY="발급키" node scripts/collect_data.mjs --out data/park
 
 | 워크플로 | 트리거 | 내용 |
 | --- | --- | --- |
-| `.github/workflows/pages.yml` | `main` push, 수동 | 단위 테스트 + Playwright 390px 스모크 → GitHub Pages 배포 |
+| `.github/workflows/pages.yml` | `main` push, 수동 | 단위 테스트 + Playwright 390px 스모크(샘플 fixture) → 실제 데이터가 포함된 GitHub Pages 배포 |
 | `.github/workflows/collect-data.yml` | 매주 월요일 04:00 KST, 수동 | `DATA_GO_KR_SERVICE_KEY`로 전량 수집 → `data/parking_kr.json` 커밋 |
 | `.github/workflows/gitleaks.yml` | `main` push, PR, 수동 | gitleaks로 시크릿 유출 스캔 |
 
@@ -99,10 +101,11 @@ styles.css                 스타일 (390px 모바일 우선, 900px 이상 2단 
 src/
   parking.js               순수 로직: 정규화(오타 필드 포함), 요금 계산, Haversine, 필터·정렬
   app.js                   UI: 지도, 목록, 위치, 검색, 안내 모달
-data/parking_kr.json       앱이 읽는 정적 데이터 (현재는 샘플)
+data/parking_kr.json       앱이 읽는 정적 데이터 (data.go.kr 실제 수집본, 19,699곳)
 fixtures/
-  sample_parking.csv       샘플 CSV (실제 API 필드명 그대로)
-  sample_parking.json      샘플 JSON (data.go.kr 응답 형태)
+  sample_parking.csv       로컬 테스트용 샘플 CSV (실제 API 필드명 그대로)
+  sample_parking.json      로컬 테스트용 샘플 JSON (data.go.kr 응답 형태)
+  sample_dataset.json      E2E 스모크 테스트용 샘플 데이터셋
 scripts/
   build_data.mjs           CSV/JSON → 정적 JSON 변환
   collect_data.mjs         data.go.kr 전량 수집 (페이지네이션, 재시도)
@@ -115,7 +118,7 @@ tests/
 
 ## 알려진 한계
 
-- **샘플 데이터**: 키 등록 전까지 화면의 주차장은 모두 가상의 샘플입니다.
+- **데이터 스냅샷**: `data/parking_kr.json`은 실제 공공데이터 수집본이지만 기준일 시점의 스냅샷이며 주 1회 갱신됩니다. `fixtures/`의 샘플은 로컬 테스트 전용이고 배포 데이터가 아닙니다.
 - **실시간 정보 아님**: 공공데이터 기준일(`referenceDate`) 시점의 정보이며, 실제 운영시간·요금·만차 여부와 다를 수 있습니다. 주 1회 갱신입니다.
 - **예상 요금**: 기본요금·추가단위 정보가 있는 유료/혼합 주차장만 계산합니다. 누락·0원 항목은 “요금 미표기”로 표시하며, 할인·회원권·시간별 요금제는 반영하지 않습니다.
 - **거리**: 직선거리(Haversine)이며 실제 도로 이동 거리·시간이 아닙니다.
