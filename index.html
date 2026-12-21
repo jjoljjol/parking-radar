@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>주차레이더 | AIorSI Radar</title>
+  <meta name="description" content="내 위치 기준 무료·유료·혼합 주차장을 거리순으로 찾고 예상 주차 요금을 계산하는 무가입 웹앱" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-series">AIorSI Radar</span>
+        <h1>주차레이더</h1>
+      </div>
+      <button type="button" id="info-btn" class="icon-btn" aria-label="안내 및 출처 보기">안내</button>
+    </header>
+
+    <div id="sample-banner" class="sample-banner" hidden role="status">
+      지금 화면은 <strong>개발용 샘플 데이터</strong>입니다. 실제 주차장 정보가 아닙니다.
+    </div>
+
+    <section class="toolbar" aria-label="검색과 필터">
+      <div class="search-row">
+        <input id="search-input" type="search" inputmode="search" placeholder="구·동 이름이나 주차장 이름 검색" aria-label="구·동 또는 주차장 검색" autocomplete="off" />
+        <button type="button" id="search-btn" class="btn btn-ghost">검색</button>
+        <button type="button" id="geo-btn" class="btn btn-primary">내 위치</button>
+      </div>
+      <div class="chip-row" id="radius-chips" role="group" aria-label="검색 반경"></div>
+      <div class="chip-row" id="filter-chips" role="group" aria-label="요금·유형 필터"></div>
+      <div class="chip-row" id="time-chips" role="group" aria-label="예상 주차 시간">
+        <span class="chip-label">예상 요금</span>
+      </div>
+      <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <main class="stage">
+      <div id="map" aria-label="주차장 지도"></div>
+      <section class="sheet" id="sheet" aria-label="주차장 목록">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div class="sheet-summary" id="sheet-summary">불러오는 중…</div>
+          <button type="button" id="sheet-toggle" class="btn btn-small" aria-expanded="false" aria-controls="list">목록 펼치기</button>
+        </div>
+        <p class="sheet-center" id="sheet-center"></p>
+        <div id="list" class="list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p><span id="footer-date">데이터 기준일 확인 중</span> · <span id="footer-source">공공데이터포털 전국주차장정보표준데이터</span></p>
+      <p class="footer-note">실제 운영시간·만차 여부와 다를 수 있습니다. 방문 전 지자체 안내를 확인하세요.</p>
+      <p class="footer-brand"><span>AIorSI Radar</span> · 무가입 · 광고 없음 · <button type="button" class="link-btn" id="footer-info-btn">출처·안내</button></p>
+    </footer>
+  </div>
+
+  <dialog id="info-modal" class="modal" aria-labelledby="info-title">
+    <div class="modal-body">
+      <h2 id="info-title">안내 및 데이터 출처</h2>
+      <dl class="info-list">
+        <dt>데이터 기준일</dt>
+        <dd id="modal-date">-</dd>
+        <dt>출처</dt>
+        <dd>공공데이터포털 「전국주차장정보표준데이터」 (데이터 번호 15012896, 행정안전부·국토교통부)</dd>
+        <dt>이용허락</dt>
+        <dd>저작자표시 (공공데이터 이용허락범위)</dd>
+        <dt>지도</dt>
+        <dd>Leaflet · © OpenStreetMap contributors (ODbL)</dd>
+      </dl>
+      <p id="modal-sample" class="modal-sample" hidden></p>
+      <p>표시되는 요금은 입력된 기본요금·추가요금 정보로 계산한 <strong>예상 금액</strong>입니다. 실제 운영시간·요금·만차 여부와 다를 수 있으므로 방문 전 주차장 또는 지자체 안내를 확인하세요.</p>
+      <p>이 앱은 위치 정보를 서버로 보내지 않습니다. 브라우저 안에서만 거리 계산에 사용합니다.</p>
+      <button type="button" id="modal-close" class="btn btn-primary modal-close">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
