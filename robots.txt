@@ -1,0 +1,6 @@
+# robots.txt — jjoljjol.github.io/parking-radar/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jjoljjol.github.io/parking-radar/sitemap.xml
