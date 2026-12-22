@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'styles.css'
+      - 'robots.txt'
+      - 'sitemap.xml'
       - 'src/**'
       - 'data/**'
       - 'tests/**'
@@ -62,7 +64,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp -r index.html styles.css .nojekyll src data _site/
+          cp -r index.html styles.css robots.txt sitemap.xml .nojekyll src data _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
